@@ -12,7 +12,7 @@ else
     APT=(sudo apt-get)
 fi
 "${APT[@]}" update -qq
-"${APT[@]}" install -y -qq openssh-client curl iproute2
+"${APT[@]}" install -y -qq openssh-client curl iproute2 python3 python3-venv
 
 export PATH="$HOME/.local/bin:$PATH"
 
@@ -24,10 +24,16 @@ fi
 uv --version
 
 msg sw_colab; echo
+COLAB_PYTHON=/usr/bin/python3
+COLAB_PYTHON_PLATFORM="$("$COLAB_PYTHON" -c 'import sysconfig; print(sysconfig.get_platform())')"
+if [[ "$COLAB_PYTHON_PLATFORM" == *android* ]]; then
+    echo "Ubuntu Python at $COLAB_PYTHON reports an Android platform; cannot install Colab CLI." >&2
+    exit 1
+fi
 if command -v colab >/dev/null 2>&1; then
-    uv tool upgrade google-colab-cli
+    uv tool upgrade --python "$COLAB_PYTHON" google-colab-cli
 else
-    uv tool install google-colab-cli
+    uv tool install --python "$COLAB_PYTHON" google-colab-cli
 fi
 
 msg sw_key; echo
