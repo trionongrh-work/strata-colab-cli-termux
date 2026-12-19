@@ -2,6 +2,8 @@
 
 [日本語](README_JP.md)
 
+For Android/Termux, see the [Indonesian setup guide](README_ID.md).
+
 Scripts for running [Strata](https://github.com/Niko1221/Strata) on a Google Colab GPU
 and using it from Windows as a WebUI and an OpenAI-compatible API.
 They use the [Colab CLI](https://github.com/googlecolab/google-colab-cli) on WSL and SSH port forwarding.

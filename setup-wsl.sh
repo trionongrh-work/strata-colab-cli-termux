@@ -6,8 +6,13 @@ set -euo pipefail
 source "$(dirname "$0")/lib/messages.sh"
 
 msg sw_apt; echo
-sudo apt-get update -qq
-sudo apt-get install -y -qq openssh-client curl iproute2
+if [[ "$(id -u)" -eq 0 ]]; then
+    APT=(apt-get)
+else
+    APT=(sudo apt-get)
+fi
+"${APT[@]}" update -qq
+"${APT[@]}" install -y -qq openssh-client curl iproute2
 
 export PATH="$HOME/.local/bin:$PATH"
 
